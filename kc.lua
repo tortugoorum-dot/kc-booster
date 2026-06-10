@@ -1,316 +1,269 @@
--- // [1] SERVICES //
-local Players = game:GetService("Players")
-local Workspace = game:GetService("Workspace")
-local Lighting = game:GetService("Lighting")
-local RunService = game:GetService("RunService")
-local CoreGui = game:GetService("CoreGui")
-local UserInputService = game:GetService("UserInputService")
-
-local LocalPlayer = Players.LocalPlayer
-
--- // [2] CONFIGURATION (EDIT EVERYTHING HERE) //
-local CONFIG = {
-    Names = {
-        ScreenGui = "KCOptimizerGui",
-        WatermarkGui = "KCWatermark",
-        MainFrame = "MainFrame",
-        TopBar = "TopBar",
-        Avatar = "Avatar",
-        UsernameLabel = "UsernameLabel",
-        UserIdLabel = "UserIdLabel",
-        TitleLabel = "TitleLabel",
-        DiscordLabel = "DiscordLabel",
-        ButtonContainer = "ButtonContainer"
-    },
-
-    Size = {
-        MainFrame = UDim2.new(0, 230, 0, 490),
-        TopBar = UDim2.new(0.9, 0, 0, 60),
-        Avatar = UDim2.new(0, 45, 0, 45),
-        Button = UDim2.new(0.85, 0, 0, 35)
-    },
-
-    Position = {
-        MainFrame = UDim2.new(0.8, 0, 0.5, -245),
-        TopBar = UDim2.new(0.05, 0, 0, 10),
-        Avatar = UDim2.new(0, 7, 0.5, -22),
-        Username = UDim2.new(0, 55, 0.1, 0),
-        UserId = UDim2.new(0, 55, 0.5, 0),
-        Title = UDim2.new(0, 0, 0, 75),
-        Discord = UDim2.new(0, 0, 0, 116)
-    },
-
-    Colors = {
-        MainFrame = Color3.fromRGB(15, 15, 15),       -- Noir profond pour le fond
-        TopBar = Color3.fromRGB(30, 30, 30),          -- Noir/Gris foncé pour la barre du haut
-        AvatarBG = Color3.fromRGB(45, 45, 45),
-        TextPrimary = Color3.fromRGB(255, 255, 255),  -- Blanc pour les textes principaux
-        TextSecondary = Color3.fromRGB(180, 180, 180),-- Blanc cassé/Gris clair pour le pseudo
-        Accent = Color3.fromRGB(255, 105, 180),       -- Rose vif (Hot Pink) pour les contours/titres
-        ButtonDefault = Color3.fromRGB(25, 25, 25),   -- Boutons noirs
-        ButtonSave = Color3.fromRGB(50, 20, 35),      -- Rose très foncé/bordeaux pour le bouton Save
-        TextNormal = Color3.fromRGB(255, 255, 255),   -- Blanc pour le texte des boutons
-        TextToggled = Color3.fromRGB(255, 105, 180)   -- Rose quand un bouton est activé
-    },
-
-    ButtonTexts = {
-        "STRETCH REZ",
-        "NIGHT TIME",
-        "PURPLE SKY",
-        "FPS BOOSTER",
-        "ANTI-LAG (CLEAN)",
-        "SAVE CONFIG"
-    },
-
-    FPSUpdateInterval = 0.5
+local _0x0001 = _0x0002:_0x0003(string.char(80, 108, 97, 121, 101, 114, 115))
+local _0x0004 = _0x0002:_0x0003(string.char(87, 111, 114, 107, 115, 112, 97, 99, 101))
+local _0x0005 = _0x0002:_0x0003(string.char(76, 105, 103, 104, 116, 105, 110, 103))
+local _0x0006 = _0x0002:_0x0003(string.char(82, 117, 110, 83, 101, 114, 118, 105, 99, 101))
+local _0x0007 = _0x0002:_0x0003(string.char(67, 111, 114, 101, 71, 117, 105))
+local _0x0008 = _0x0002:_0x0003(string.char(85, 115, 101, 114, 73, 110, 112, 117, 116, 83, 101, 114, 118, 105, 99, 101))
+local _0x0009 = _0x0001._0x0009
+local _0x000e = {
+_0x000f = {
+_0x0010 = string.char(75, 67, 79, 112, 116, 105, 109, 105, 122, 101, 114, 71, 117, 105),
+_0x0011 = string.char(75, 67, 87, 97, 116, 101, 114, 109, 97, 114, 107),
+_0x0012 = string.char(77, 97, 105, 110, 70, 114, 97, 109, 101),
+_0x0013 = string.char(84, 111, 112, 66, 97, 114),
+_0x0014 = string.char(65, 118, 97, 116, 97, 114),
+_0x0015 = string.char(85, 115, 101, 114, 110, 97, 109, 101, 76, 97, 98, 101, 108),
+_0x0016 = string.char(85, 115, 101, 114, 73, 100, 76, 97, 98, 101, 108),
+_0x0017 = string.char(84, 105, 116, 108, 101, 76, 97, 98, 101, 108),
+_0x0018 = string.char(68, 105, 115, 99, 111, 114, 100, 76, 97, 98, 101, 108),
+_0x0019 = string.char(66, 117, 116, 116, 111, 110, 67, 111, 110, 116, 97, 105, 110, 101, 114)
+},
+_0x001a = {
+_0x0012 = _0x001b._0x001c(0, 230, 0, 490),
+_0x0013 = _0x001b._0x001c(0.9, 0, 0, 60),
+_0x0014 = _0x001b._0x001c(0, 45, 0, 45),
+_0x001d = _0x001b._0x001c(0.85, 0, 0, 35)
+},
+_0x001e = {
+_0x0012 = _0x001b._0x001c(0.8, 0, 0.5, -245),
+_0x0013 = _0x001b._0x001c(0.05, 0, 0, 10),
+_0x0014 = _0x001b._0x001c(0, 7, 0.5, -22),
+_0x001f = _0x001b._0x001c(0, 55, 0.1, 0),
+_0x0020 = _0x001b._0x001c(0, 55, 0.5, 0),
+_0x0021 = _0x001b._0x001c(0, 0, 0, 75),
+_0x0022 = _0x001b._0x001c(0, 0, 0, 116)
+},
+_0x0023 = {
+_0x0012 = _0x0024._0x0025(15, 15, 15),
+_0x0013 = _0x0024._0x0025(30, 30, 30),
+_0x0031 = _0x0024._0x0025(45, 45, 45),
+_0x0032 = _0x0024._0x0025(255, 255, 255),
+_0x0037 = _0x0024._0x0025(180, 180, 180),
+_0x003b = _0x0024._0x0025(255, 105, 180),
+_0x0042 = _0x0024._0x0025(25, 25, 25),
+_0x0045 = _0x0024._0x0025(50, 20, 35),
+_0x004b = _0x0024._0x0025(255, 255, 255),
+_0x004f = _0x0024._0x0025(255, 105, 180)
+},
+_0x0054 = {
+string.char(83, 84, 82, 69, 84, 67, 72, 32, 82, 69, 90),
+string.char(78, 73, 71, 72, 84, 32, 84, 73, 77, 69),
+string.char(80, 85, 82, 80, 76, 69, 32, 83, 75, 89),
+string.char(70, 80, 83, 32, 66, 79, 79, 83, 84, 69, 82),
+string.char(65, 78, 84, 73, 45, 76, 65, 71, 32, 40, 67, 76, 69, 65, 78, 41),
+string.char(83, 65, 86, 69, 32, 67, 79, 78, 70, 73, 71)
+},
+_0x0055 = 0.5
 }
-
--- // [3] OBJECT REFERENCES //
-local ScreenGui, WatermarkGui, WatermarkLabel
-local MainFrame, TopBar, AvatarImage, UsernameLabel, UserIdLabel, TitleLabel, DiscordLabel
-local ButtonContainer
-local Buttons = {}
-local ButtonStates = {}
-
-local CurrentFPS = 60
-local LastFPSUpdate = 0
-
--- // [4] UTILITY FUNCTIONS //
-local function createInstance(className, properties)
-    local inst = Instance.new(className)
-    for k, v in pairs(properties or {}) do inst[k] = v end
-    return inst
+local _0x0010, _0x0011, _0x0058
+local _0x0012, _0x0013, _0x0059, _0x0015, _0x0016, _0x0017, _0x0018
+local _0x0019
+local _0x005a = {}
+local _0x005b = {}
+local _0x005c = 60
+local _0x005d = 0
+local function _0x0060(_0x0061, _0x0062)
+local _0x0063 = _0x0064._0x001c(_0x0061)
+for _0x0065, _0x0066 in pairs(_0x0062 or {}) do _0x0063[_0x0065] = _0x0066 end
+return _0x0063
 end
-
-local function applyUICorner(parent, radius)
-    local c = Instance.new("UICorner")
-    c.CornerRadius = UDim.new(0, radius or 12)
-    c.Parent = parent
+local function _0x0067(_0x0068, _0x0069)
+local _0x006a = _0x0064._0x001c(string.char(85, 73, 67, 111, 114, 110, 101, 114))
+_0x006a._0x006b = _0x006c._0x001c(0, _0x0069 or 12)
+_0x006a._0x006d = _0x0068
 end
-
-local function applyUIStroke(parent)
-    local s = Instance.new("UIStroke")
-    s.Color = CONFIG.Colors.Accent
-    s.Thickness = 2.5
-    s.Parent = parent
+local function _0x006e(_0x0068)
+local _0x0047 = _0x0064._0x001c(string.char(85, 73, 83, 116, 114, 111, 107, 101))
+_0x0047._0x006f = _0x000e._0x0023._0x003b
+_0x0047._0x0070 = 2.5
+_0x0047._0x006d = _0x0068
 end
-
-local function updateButtonVisual(button, isToggled)
-    button.TextColor3 = isToggled and CONFIG.Colors.TextToggled or CONFIG.Colors.TextNormal
+local function _0x0071(_0x0072, _0x0073)
+_0x0072._0x0074 = _0x0073 and _0x000e._0x0023._0x004f or _0x000e._0x0023._0x004b
 end
-
-local function updateFPS()
-    local now = tick()
-    if now - LastFPSUpdate >= CONFIG.FPSUpdateInterval then
-        CurrentFPS = math.floor(1 / RunService.Heartbeat:Wait())
-        if WatermarkLabel then
-            WatermarkLabel.Text = string.format("KC BOOSTER | %s | FPS: %d", LocalPlayer.Name, CurrentFPS)
-        end
-        LastFPSUpdate = now
-    end
+local function _0x0075()
+local _0x0076 = _0x0077()
+if _0x0076 - _0x005d >= _0x000e._0x0055 then
+_0x005c = math.floor(1 / _0x0006._0x0078:_0x0079())
+if _0x0058 then
+_0x0058._0x007a = string.format(string.char(75, 67, 32, 66, 79, 79, 83, 84, 69, 82, 32, 124, 32, 37, 115, 32, 124, 32, 70, 80, 83, 58, 32, 37, 100), _0x0009._0x007b, _0x005c)
 end
-
-local function makeDraggable(frame)
-    local dragging, dragInput, dragStart, startPos
-    frame.InputBegan:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
-            dragging = true
-            dragStart = input.Position
-            startPos = frame.Position
-            input.Changed:Connect(function()
-                if input.UserInputState == Enum.UserInputState.End then dragging = false end
-            end)
-        end
-    end)
-    frame.InputChanged:Connect(function(input)
-        if input.UserInputType == Enum.UserInputType.MouseMovement or input.UserInputType == Enum.UserInputType.Touch then
-            dragInput = input
-        end
-    end)
-    UserInputService.InputChanged:Connect(function(input)
-        if input == dragInput and dragging then
-            local delta = input.Position - dragStart
-            frame.Position = UDim2.new(startPos.X.Scale, startPos.X.Offset + delta.X, startPos.Y.Scale, startPos.Y.Offset + delta.Y)
-        end
-    end)
+_0x005d = _0x0076
 end
-
-local function setupWatermark()
-    WatermarkGui = createInstance("ScreenGui", {Name = CONFIG.Names.WatermarkGui, ResetOnSpawn = false, Parent = CoreGui})
-    WatermarkLabel = createInstance("TextLabel", {
-        Size = UDim2.new(0, 250, 0, 25),
-        Position = UDim2.new(1, -260, 1, -35),
-        BackgroundTransparency = 1,
-        Text = string.format("KC BOOSTER | %s | FPS: 60", LocalPlayer.Name),
-        TextColor3 = CONFIG.Colors.Accent,
-        Font = Enum.Font.Code,
-        TextSize = 14,
-        TextXAlignment = Enum.TextXAlignment.Right,
-        Parent = WatermarkGui
-    })
 end
-
-local function createButton(text, isSaveButton)
-    local btn = createInstance("TextButton", {
-        Size = CONFIG.Size.Button,
-        BackgroundColor3 = isSaveButton and CONFIG.Colors.ButtonSave or CONFIG.Colors.ButtonDefault,
-        Text = text,
-        TextColor3 = CONFIG.Colors.TextNormal,
-        Font = Enum.Font.SourceSansBold,
-        TextSize = 14,
-        AutoButtonColor = false,
-        Parent = ButtonContainer
-    })
-    applyUICorner(btn, 8)
-    return btn
+local function _0x007c(_0x007d)
+local _0x007e, _0x007f, _0x0080, _0x0081
+_0x007d._0x0082:_0x0083(function(_0x0084)
+if _0x0084._0x0085 == _0x0086._0x0085._0x0087 or _0x0084._0x0085 == _0x0086._0x0085._0x0088 then
+_0x007e = true
+_0x0080 = _0x0084._0x001e
+_0x0081 = _0x007d._0x001e
+_0x0084._0x0089:_0x0083(function()
+if _0x0084._0x008a == _0x0086._0x008a._0x008b then _0x007e = false end
+end)
 end
-
--- // [5] GUI CREATION //
-local function createGUI()
-    ScreenGui = createInstance("ScreenGui", {Name = CONFIG.Names.ScreenGui, ResetOnSpawn = false, Parent = CoreGui})
-
-    MainFrame = createInstance("Frame", {
-        Name = CONFIG.Names.MainFrame,
-        Size = CONFIG.Size.MainFrame,
-        Position = CONFIG.Position.MainFrame,
-        BackgroundColor3 = CONFIG.Colors.MainFrame,
-        Active = true,
-        Parent = ScreenGui
-    })
-    applyUICorner(MainFrame, 12)
-    applyUIStroke(MainFrame)
-
-    TopBar = createInstance("Frame", {Name = CONFIG.Names.TopBar, Size = CONFIG.Size.TopBar, Position = CONFIG.Position.TopBar, BackgroundColor3 = CONFIG.Colors.TopBar, BackgroundTransparency = 0.5, Parent = MainFrame})
-    applyUICorner(TopBar, 12)
-
-    AvatarImage = createInstance("ImageLabel", {Name = CONFIG.Names.Avatar, Size = CONFIG.Size.Avatar, Position = CONFIG.Position.Avatar, BackgroundColor3 = CONFIG.Colors.AvatarBG, Image = "rbxthumb://type=AvatarHeadShot&id="..LocalPlayer.UserId.."&w=150&h=150", Parent = TopBar})
-    applyUICorner(AvatarImage, 999)
-
-    UsernameLabel = createInstance("TextLabel", {Name = CONFIG.Names.UsernameLabel, Size = UDim2.new(1, -60, 0.5, 0), Position = CONFIG.Position.Username, BackgroundTransparency = 1, Text = LocalPlayer.DisplayName, TextColor3 = CONFIG.Colors.TextPrimary, Font = Enum.Font.SourceSansBold, TextXAlignment = Enum.TextXAlignment.Left, Parent = TopBar})
-    UserIdLabel = createInstance("TextLabel", {Name = CONFIG.Names.UserIdLabel, Size = UDim2.new(1, 0, 0, 40), Position = CONFIG.Position.UserId, BackgroundTransparency = 1, Text = "@"..LocalPlayer.Name, TextColor3 = CONFIG.Colors.TextSecondary, Font = Enum.Font.SourceSans, TextSize = 12, TextXAlignment = Enum.TextXAlignment.Left, Parent = TopBar})
-    TitleLabel = createInstance("TextLabel", {Name = CONFIG.Names.TitleLabel, Size = UDim2.new(1, 0, 0, 18), Position = CONFIG.Position.Title, BackgroundTransparency = 1, Text = "KC BOOSTER", TextColor3 = CONFIG.Colors.TextPrimary, Font = Enum.Font.SourceSansBold, TextSize = 20, Parent = MainFrame})
-    DiscordLabel = createInstance("TextLabel", {Name = CONFIG.Names.DiscordLabel, Size = UDim2.new(1, 0, 0, 18), Position = CONFIG.Position.Discord, BackgroundTransparency = 1, Text = "KC EDITION", TextColor3 = CONFIG.Colors.Accent, Font = Enum.Font.SourceSans, TextSize = 14, Parent = MainFrame})
-
-    ButtonContainer = createInstance("Frame", {Name = CONFIG.Names.ButtonContainer, Size = UDim2.new(1, 0, 1, -142), Position = UDim2.new(0, 0, 0, 140), BackgroundTransparency = 1, Parent = MainFrame})
-    local list = Instance.new("UIListLayout")
-    list.Padding = UDim.new(0, 6)
-    list.HorizontalAlignment = Enum.HorizontalAlignment.Center
-    list.Parent = ButtonContainer
-
-    for i, text in ipairs(CONFIG.ButtonTexts) do
-        local isSave = (i == 6)
-        local btn = createButton(text, isSave)
-        Buttons[i] = btn
-        ButtonStates[i] = false
-    end
-
-    makeDraggable(MainFrame)
+end)
+_0x007d._0x008c:_0x0083(function(_0x0084)
+if _0x0084._0x0085 == _0x0086._0x0085._0x008d or _0x0084._0x0085 == _0x0086._0x0085._0x0088 then
+_0x007f = _0x0084
 end
-
--- // [6] FUNCTIONALITY //
-local function setupButtons()
-    for i, button in ipairs(Buttons) do
-        button.MouseButton1Click:Connect(function()
-            if i == 6 then -- SAVE CONFIG
-                print("[KC BOOSTER] Config saved!")
-                
-                button.TextColor3 = CONFIG.Colors.TextToggled
-                button.Text = "SAVED!"
-                
-                task.wait(1.5)
-                
-                button.Text = CONFIG.ButtonTexts[i]
-                button.TextColor3 = CONFIG.Colors.TextNormal
-                return
-            end
-
-            ButtonStates[i] = not ButtonStates[i]
-            updateButtonVisual(button, ButtonStates[i])
-
-            if i == 1 then -- STRETCH REZ
-                local cam = Workspace.CurrentCamera
-                if cam then cam.FieldOfView = ButtonStates[i] and 120 or 70 end
-
-            elseif i == 2 then -- NIGHT TIME
-                if ButtonStates[i] then
-                    Lighting.ClockTime = 0
-                    Lighting.Brightness = 0.2
-                    Lighting.Ambient = Color3.fromRGB(20, 20, 35)
-                else
-                    Lighting.ClockTime = 14
-                    Lighting.Brightness = 2
-                    Lighting.Ambient = Color3.fromRGB(0.5, 0.5, 0.5)
-                end
-
-            elseif i == 3 then -- PURPLE SKY
-                if ButtonStates[i] then
-                    Lighting.Ambient = Color3.fromRGB(60, 30, 90)
-                    Lighting.FogColor = Color3.fromRGB(80, 40, 120)
-                    local sky = Lighting:FindFirstChildOfClass("Sky") or Instance.new("Sky")
-                    sky.SkyboxBk = "rbxassetid://1534951537"
-                    sky.SkyboxDn = "rbxassetid://1534951537"
-                    sky.SkyboxFt = "rbxassetid://1534951537"
-                    sky.SkyboxLf = "rbxassetid://1534951537"
-                    sky.SkyboxRt = "rbxassetid://1534951537"
-                    sky.SkyboxUp = "rbxassetid://1534951537"
-                    sky.StarCount = 8000
-                    sky.Parent = Lighting
-
-                    local cc = Lighting:FindFirstChildOfClass("ColorCorrectionEffect") or Instance.new("ColorCorrectionEffect")
-                    cc.TintColor = Color3.fromRGB(180, 140, 255)
-                    cc.Saturation = 0.6
-                    cc.Contrast = 0.15
-                    cc.Parent = Lighting
-                else
-                    Lighting.Ambient = Color3.fromRGB(0.5, 0.5, 0.5)
-                    Lighting.FogColor = Color3.fromRGB(0.75, 0.75, 0.75)
-                end
-
-            elseif i == 4 then -- FPS BOOSTER
-                if ButtonStates[i] then
-                    settings().Rendering.QualityLevel = Enum.QualityLevel.Level01
-                    Lighting.GlobalShadows = false
-                    Lighting.Brightness = 3
-                    Lighting.FogEnd = 9000000000
-                    Lighting.Technology = Enum.Technology.Legacy
-                    Lighting.EnvironmentDiffuseScale = 0
-                    Lighting.EnvironmentSpecularScale = 0
-                else
-                    settings().Rendering.QualityLevel = Enum.QualityLevel.Automatic
-                    Lighting.GlobalShadows = true
-                    Lighting.Brightness = 2
-                    Lighting.FogEnd = 100000
-                    Lighting.Technology = Enum.Technology.ShadowMap
-                end
-
-            elseif i == 5 then -- ANTI-LAG (CLEAN)
-                if ButtonStates[i] then
-                    for _, obj in ipairs(Workspace:GetDescendants()) do
-                        if obj:IsA("ParticleEmitter") or obj:IsA("PointLight") or obj:IsA("SpotLight") or obj:IsA("Beam") or obj:IsA("Fire") then
-                            obj:Destroy()
-                        end
-                    end
-                    print("[KC BOOSTER] ANTI-LAG cleanup finished")
-                    ButtonStates[i] = false
-                    updateButtonVisual(button, false)
-                end
-            end
-        end)
-    end
+end)
+_0x0008._0x008c:_0x0083(function(_0x0084)
+if _0x0084 == _0x007f and _0x007e then
+local _0x008e = _0x0084._0x001e - _0x0080
+_0x007d._0x001e = _0x001b._0x001c(_0x0081._0x008f._0x0090, _0x0081._0x008f._0x0091 + _0x008e._0x008f, _0x0081._0x0092._0x0090, _0x0081._0x0092._0x0091 + _0x008e._0x0092)
 end
-
-local function setupFPSCounter()
-    RunService.RenderStepped:Connect(updateFPS)
+end)
 end
-
--- // [7] INITIALIZATION //
-local function init()
-    setupWatermark()
-    createGUI()
-    setupButtons()
-    setupFPSCounter()
-
-    print("[KC BOOSTER] Loaded successfully!")
+local function _0x0093()
+_0x0011 = _0x0060(string.char(83, 99, 114, 101, 101, 110, 71, 117, 105), {_0x007b = _0x000e._0x000f._0x0011, _0x0094 = false, _0x006d = _0x0007})
+_0x0058 = _0x0060(string.char(84, 101, 120, 116, 76, 97, 98, 101, 108), {
+_0x001a = _0x001b._0x001c(0, 250, 0, 25),
+_0x001e = _0x001b._0x001c(1, -260, 1, -35),
+_0x0095 = 1,
+_0x007a = string.format(string.char(75, 67, 32, 66, 79, 79, 83, 84, 69, 82, 32, 124, 32, 37, 115, 32, 124, 32, 70, 80, 83, 58, 32, 54, 48), _0x0009._0x007b),
+_0x0074 = _0x000e._0x0023._0x003b,
+_0x0096 = _0x0086._0x0096._0x0097,
+_0x0098 = 14,
+_0x0099 = _0x0086._0x0099._0x009a,
+_0x006d = _0x0011
+})
 end
-
-init()
+local function _0x009b(_0x009c, _0x009d)
+local _0x009e = _0x0060(string.char(84, 101, 120, 116, 66, 117, 116, 116, 111, 110), {
+_0x001a = _0x000e._0x001a._0x001d,
+_0x009f = _0x009d and _0x000e._0x0023._0x0045 or _0x000e._0x0023._0x0042,
+_0x007a = _0x009c,
+_0x0074 = _0x000e._0x0023._0x004b,
+_0x0096 = _0x0086._0x0096._0x00a0,
+_0x0098 = 14,
+_0x00a1 = false,
+_0x006d = _0x0019
+})
+_0x0067(_0x009e, 8)
+return _0x009e
+end
+local function _0x00a4()
+_0x0010 = _0x0060(string.char(83, 99, 114, 101, 101, 110, 71, 117, 105), {_0x007b = _0x000e._0x000f._0x0010, _0x0094 = false, _0x006d = _0x0007})
+_0x0012 = _0x0060(string.char(70, 114, 97, 109, 101), {
+_0x007b = _0x000e._0x000f._0x0012,
+_0x001a = _0x000e._0x001a._0x0012,
+_0x001e = _0x000e._0x001e._0x0012,
+_0x009f = _0x000e._0x0023._0x0012,
+_0x00a5 = true,
+_0x006d = _0x0010
+})
+_0x0067(_0x0012, 12)
+_0x006e(_0x0012)
+_0x0013 = _0x0060(string.char(70, 114, 97, 109, 101), {_0x007b = _0x000e._0x000f._0x0013, _0x001a = _0x000e._0x001a._0x0013, _0x001e = _0x000e._0x001e._0x0013, _0x009f = _0x000e._0x0023._0x0013, _0x0095 = 0.5, _0x006d = _0x0012})
+_0x0067(_0x0013, 12)
+_0x0059 = _0x0060(string.char(73, 109, 97, 103, 101, 76, 97, 98, 101, 108), {_0x007b = _0x000e._0x000f._0x0014, _0x001a = _0x000e._0x001a._0x0014, _0x001e = _0x000e._0x001e._0x0014, _0x009f = _0x000e._0x0023._0x0031, _0x00a6 = string.char(114, 98, 120, 116, 104, 117, 109, 98, 58, 47, 47, 116, 121, 112, 101, 61, 65, 118, 97, 116, 97, 114, 72, 101, 97, 100, 83, 104, 111, 116, 38, 105, 100, 61).._0x0009._0x0020..string.char(38, 119, 61, 49, 53, 48, 38, 104, 61, 49, 53, 48), _0x006d = _0x0013})
+_0x0067(_0x0059, 999)
+_0x0015 = _0x0060(string.char(84, 101, 120, 116, 76, 97, 98, 101, 108), {_0x007b = _0x000e._0x000f._0x0015, _0x001a = _0x001b._0x001c(1, -60, 0.5, 0), _0x001e = _0x000e._0x001e._0x001f, _0x0095 = 1, _0x007a = _0x0009._0x00a7, _0x0074 = _0x000e._0x0023._0x0032, _0x0096 = _0x0086._0x0096._0x00a0, _0x0099 = _0x0086._0x0099._0x00a8, _0x006d = _0x0013})
+_0x0016 = _0x0060(string.char(84, 101, 120, 116, 76, 97, 98, 101, 108), {_0x007b = _0x000e._0x000f._0x0016, _0x001a = _0x001b._0x001c(1, 0, 0, 40), _0x001e = _0x000e._0x001e._0x0020, _0x0095 = 1, _0x007a = string.char(64).._0x0009._0x007b, _0x0074 = _0x000e._0x0023._0x0037, _0x0096 = _0x0086._0x0096._0x00a9, _0x0098 = 12, _0x0099 = _0x0086._0x0099._0x00a8, _0x006d = _0x0013})
+_0x0017 = _0x0060(string.char(84, 101, 120, 116, 76, 97, 98, 101, 108), {_0x007b = _0x000e._0x000f._0x0017, _0x001a = _0x001b._0x001c(1, 0, 0, 18), _0x001e = _0x000e._0x001e._0x0021, _0x0095 = 1, _0x007a = string.char(75, 67, 32, 66, 79, 79, 83, 84, 69, 82), _0x0074 = _0x000e._0x0023._0x0032, _0x0096 = _0x0086._0x0096._0x00a0, _0x0098 = 20, _0x006d = _0x0012})
+_0x0018 = _0x0060(string.char(84, 101, 120, 116, 76, 97, 98, 101, 108), {_0x007b = _0x000e._0x000f._0x0018, _0x001a = _0x001b._0x001c(1, 0, 0, 18), _0x001e = _0x000e._0x001e._0x0022, _0x0095 = 1, _0x007a = string.char(75, 67, 32, 69, 68, 73, 84, 73, 79, 78), _0x0074 = _0x000e._0x0023._0x003b, _0x0096 = _0x0086._0x0096._0x00a9, _0x0098 = 14, _0x006d = _0x0012})
+_0x0019 = _0x0060(string.char(70, 114, 97, 109, 101), {_0x007b = _0x000e._0x000f._0x0019, _0x001a = _0x001b._0x001c(1, 0, 1, -142), _0x001e = _0x001b._0x001c(0, 0, 0, 140), _0x0095 = 1, _0x006d = _0x0012})
+local _0x00aa = _0x0064._0x001c(string.char(85, 73, 76, 105, 115, 116, 76, 97, 121, 111, 117, 116))
+_0x00aa._0x00ab = _0x006c._0x001c(0, 6)
+_0x00aa._0x00ac = _0x0086._0x00ac._0x00ad
+_0x00aa._0x006d = _0x0019
+for _0x00ae, _0x009c in ipairs(_0x000e._0x0054) do
+local _0x00af = (_0x00ae == 6)
+local _0x009e = _0x009b(_0x009c, _0x00af)
+_0x005a[_0x00ae] = _0x009e
+_0x005b[_0x00ae] = false
+end
+_0x007c(_0x0012)
+end
+local function _0x00b1()
+for _0x00ae, _0x0072 in ipairs(_0x005a) do
+_0x0072._0x00b2:_0x0083(function()
+if _0x00ae == 6 then
+print(string.char(91, 75, 67, 32, 66, 79, 79, 83, 84, 69, 82, 93, 32, 67, 111, 110, 102, 105, 103, 32, 115, 97, 118, 101, 100, 33))
+_0x0072._0x0074 = _0x000e._0x0023._0x004f
+_0x0072._0x007a = string.char(83, 65, 86, 69, 68, 33)
+_0x00b4._0x00b5(1.5)
+_0x0072._0x007a = _0x000e._0x0054[_0x00ae]
+_0x0072._0x0074 = _0x000e._0x0023._0x004b
+return
+end
+_0x005b[_0x00ae] = not _0x005b[_0x00ae]
+_0x0071(_0x0072, _0x005b[_0x00ae])
+if _0x00ae == 1 then
+local _0x00b8 = _0x0004._0x00b9
+if _0x00b8 then _0x00b8._0x00ba = _0x005b[_0x00ae] and 120 or 70 end
+elseif _0x00ae == 2 then
+if _0x005b[_0x00ae] then
+_0x0005._0x00bd = 0
+_0x0005._0x00be = 0.2
+_0x0005._0x00bf = _0x0024._0x0025(20, 20, 35)
+else
+_0x0005._0x00bd = 14
+_0x0005._0x00be = 2
+_0x0005._0x00bf = _0x0024._0x0025(0.5, 0.5, 0.5)
+end
+elseif _0x00ae == 3 then
+if _0x005b[_0x00ae] then
+_0x0005._0x00bf = _0x0024._0x0025(60, 30, 90)
+_0x0005._0x00c2 = _0x0024._0x0025(80, 40, 120)
+local _0x00c3 = _0x0005:_0x00c4(string.char(83, 107, 121)) or _0x0064._0x001c(string.char(83, 107, 121))
+_0x00c3._0x00c5 = string.char(114, 98, 120, 97, 115, 115, 101, 116, 105, 100, 58, 47, 47, 49, 53, 51, 52, 57, 53, 49, 53, 51, 55)
+_0x00c3._0x00c6 = string.char(114, 98, 120, 97, 115, 115, 101, 116, 105, 100, 58, 47, 47, 49, 53, 51, 52, 57, 53, 49, 53, 51, 55)
+_0x00c3._0x00c7 = string.char(114, 98, 120, 97, 115, 115, 101, 116, 105, 100, 58, 47, 47, 49, 53, 51, 52, 57, 53, 49, 53, 51, 55)
+_0x00c3._0x00c8 = string.char(114, 98, 120, 97, 115, 115, 101, 116, 105, 100, 58, 47, 47, 49, 53, 51, 52, 57, 53, 49, 53, 51, 55)
+_0x00c3._0x00c9 = string.char(114, 98, 120, 97, 115, 115, 101, 116, 105, 100, 58, 47, 47, 49, 53, 51, 52, 57, 53, 49, 53, 51, 55)
+_0x00c3._0x00ca = string.char(114, 98, 120, 97, 115, 115, 101, 116, 105, 100, 58, 47, 47, 49, 53, 51, 52, 57, 53, 49, 53, 51, 55)
+_0x00c3._0x00cb = 8000
+_0x00c3._0x006d = _0x0005
+local _0x00cc = _0x0005:_0x00c4(string.char(67, 111, 108, 111, 114, 67, 111, 114, 114, 101, 99, 116, 105, 111, 110, 69, 102, 102, 101, 99, 116)) or _0x0064._0x001c(string.char(67, 111, 108, 111, 114, 67, 111, 114, 114, 101, 99, 116, 105, 111, 110, 69, 102, 102, 101, 99, 116))
+_0x00cc._0x00cd = _0x0024._0x0025(180, 140, 255)
+_0x00cc._0x00ce = 0.6
+_0x00cc._0x00cf = 0.15
+_0x00cc._0x006d = _0x0005
+else
+_0x0005._0x00bf = _0x0024._0x0025(0.5, 0.5, 0.5)
+_0x0005._0x00c2 = _0x0024._0x0025(0.75, 0.75, 0.75)
+end
+elseif _0x00ae == 4 then
+if _0x005b[_0x00ae] then
+_0x00d2()._0x00d3._0x00d4 = _0x0086._0x00d4._0x00d5
+_0x0005._0x00d6 = false
+_0x0005._0x00be = 3
+_0x0005._0x00d7 = 9000000000
+_0x0005._0x00d8 = _0x0086._0x00d8._0x00d9
+_0x0005._0x00da = 0
+_0x0005._0x00db = 0
+else
+_0x00d2()._0x00d3._0x00d4 = _0x0086._0x00d4._0x00dc
+_0x0005._0x00d6 = true
+_0x0005._0x00be = 2
+_0x0005._0x00d7 = 100000
+_0x0005._0x00d8 = _0x0086._0x00d8._0x00dd
+end
+elseif _0x00ae == 5 then
+if _0x005b[_0x00ae] then
+for _0x00e1, _0x00e2 in ipairs(_0x0004:_0x00e3()) do
+if _0x00e2:_0x00e4(string.char(80, 97, 114, 116, 105, 99, 108, 101, 69, 109, 105, 116, 116, 101, 114)) or _0x00e2:_0x00e4(string.char(80, 111, 105, 110, 116, 76, 105, 103, 104, 116)) or _0x00e2:_0x00e4(string.char(83, 112, 111, 116, 76, 105, 103, 104, 116)) or _0x00e2:_0x00e4(string.char(66, 101, 97, 109)) or _0x00e2:_0x00e4(string.char(70, 105, 114, 101)) then
+_0x00e2:_0x00e5()
+end
+end
+print(string.char(91, 75, 67, 32, 66, 79, 79, 83, 84, 69, 82, 93, 32, 65, 78, 84, 73, 45, 76, 65, 71, 32, 99, 108, 101, 97, 110, 117, 112, 32, 102, 105, 110, 105, 115, 104, 101, 100))
+_0x005b[_0x00ae] = false
+_0x0071(_0x0072, false)
+end
+end
+end)
+end
+end
+local function _0x00e6()
+_0x0006._0x00e7:_0x0083(_0x0075)
+end
+local function _0x00e9()
+_0x0093()
+_0x00a4()
+_0x00b1()
+_0x00e6()
+print(string.char(91, 75, 67, 32, 66, 79, 79, 83, 84, 69, 82, 93, 32, 76, 111, 97, 100, 101, 100, 32, 115, 117, 99, 99, 101, 115, 115, 102, 117, 108, 108, 121, 33))
+end
+_0x00e9()
